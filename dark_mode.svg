@@ -91,11 +91,11 @@
     <text class="sec_hdr" x="28" y="233">GITHUB TELEMETRY</text>
 
     <rect class="tile" x="28"  y="243" width="90" height="58" rx="6" stroke-width="1"/>
-    <text class="stat_num" x="73"  y="270" text-anchor="middle" id="commit_data">823</text>
+    <text class="stat_num" x="73"  y="270" text-anchor="middle" id="commit_data">826</text>
     <text class="stat_lbl" x="73"  y="289" text-anchor="middle">COMMITS</text>
 
     <rect class="tile" x="126" y="243" width="90" height="58" rx="6" stroke-width="1"/>
-    <text class="stat_num" x="171" y="270" text-anchor="middle" id="repo_data">15</text>
+    <text class="stat_num" x="171" y="270" text-anchor="middle" id="repo_data">16</text>
     <text class="stat_lbl" x="171" y="289" text-anchor="middle">REPOS</text>
 
     <rect class="tile" x="224" y="243" width="90" height="58" rx="6" stroke-width="1"/>

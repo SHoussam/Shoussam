@@ -1,69 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="490" viewBox="0 0 820 490" fill="none" xml:space="preserve" role="img" aria-label="SHoussam terminal profile card">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" fill="none" xml:space="preserve" role="img" aria-label="Houssam Salek — Backend and Software Engineer terminal profile card">
   <style>
-    .win  { fill: {{bg}}; stroke: {{border}}; }
-    .bar  { fill: {{panel}}; }
-    .barline { stroke: {{border}}; }
-    text  { font-family: 'JetBrains Mono','Fira Code','SF Mono',ui-monospace,'Cascadia Code',Menlo,Consolas,monospace; font-size: 17px; }
-    .title { fill: {{titlebar_fg}}; font-size: 14px; }
-    .sub   { fill: {{titlebar_fg}}; font-size: 15.5px; }
-    .prompt { fill: {{prompt}}; }
-    .path   { fill: {{path}}; }
-    .cmd    { fill: {{cmd}}; }
-    .out    { fill: {{fg}}; }
-    .accent { fill: {{accent}}; }
-    .key    { fill: {{key}}; }
-    .str    { fill: {{str}}; }
-    .num    { fill: {{num}}; }
-    .punct  { fill: {{punct}}; }
+    .win      { fill: {{bg}}; stroke: {{border}}; }
+    .topbar   { fill: {{panel}}; }
+    .divider  { stroke: {{border}}; }
+    .tile     { fill: {{panel}}; stroke: {{border}}; }
+    .pill     { fill: {{pill_bg}}; stroke: {{pill_border}}; }
+    .focusbox { fill: {{panel}}; stroke: {{border}}; }
+    .bar_bg   { fill: {{bar_bg}}; }
 
-    .line { clip-path: inset(0 101% 0 0); animation: type 0.45s steps(32) forwards; }
-    .l1  { animation-delay: 0.30s; }
-    .l2  { animation-delay: 0.80s; }
-    .l3  { animation-delay: 1.25s; }
-    .l4  { animation-delay: 1.75s; }
-    .l5  { animation-delay: 2.25s; }
-    .l6  { animation-delay: 2.65s; }
-    .l7  { animation-delay: 3.05s; }
-    .l8  { animation-delay: 3.45s; }
-    .l9  { animation-delay: 3.85s; }
-    .l10 { animation-delay: 4.25s; }
-    .l11 { animation-delay: 4.65s; }
-    .l12 { animation-delay: 5.05s; }
-    .l13 { animation-delay: 5.45s; }
+    text { font-family: 'JetBrains Mono','Fira Code','SF Mono',ui-monospace,'Cascadia Code',Menlo,Consolas,monospace; }
+    .ws       { fill: {{accent}}; font-size: 11px; font-weight: 700; }
+    .host     { fill: {{fg}}; font-size: 12px; font-weight: 600; }
+    .title    { fill: {{muted}}; font-size: 11.5px; }
+    .live_txt { fill: {{muted}}; font-size: 11px; }
 
-    @keyframes type { to { clip-path: inset(0 0 0 0); } }
+    .name     { fill: {{fg}}; font-size: 20px; font-weight: 700; letter-spacing: 0.6px; }
+    .role     { fill: {{accent}}; font-size: 12.5px; font-weight: 600; }
+    .sec_hdr  { fill: {{muted}}; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
 
-    .caret { fill: {{caret}}; opacity: 0; animation: blink 1.05s steps(1) 5.90s infinite; }
+    .k        { fill: {{key}}; font-size: 11.5px; font-weight: 600; }
+    .v        { fill: {{fg}}; font-size: 11.5px; }
+    .v_accent { fill: {{green}}; font-size: 11.5px; font-weight: 600; }
+
+    .stat_num { fill: {{num}}; font-size: 17px; font-weight: 700; }
+    .stat_lbl { fill: {{muted}}; font-size: 9.5px; font-weight: 600; letter-spacing: 0.9px; }
+
+    .lang_lbl { fill: {{fg}}; font-size: 10.5px; }
+    .lang_pct { fill: {{muted}}; font-size: 10.5px; }
+
+    .prompt   { fill: {{green}}; font-size: 12.5px; font-weight: 700; }
+    .path     { fill: {{cyan}}; font-size: 12.5px; font-weight: 600; }
+    .cmd      { fill: {{fg}}; font-size: 12.5px; }
+    .s_key    { fill: {{key}}; font-size: 11px; font-weight: 600; }
+    .s_punct  { fill: {{punct}}; font-size: 11px; }
+    .s_str    { fill: {{str}}; font-size: 11px; }
+    .focus_k  { fill: {{accent}}; font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; }
+    .focus_v  { fill: {{fg_soft}}; font-size: 11px; }
+
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .caret { fill: {{cyan}}; animation: blink 1.1s steps(1) infinite; }
     @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
-
-    .card { opacity: 0; animation: fade 0.5s ease forwards; }
-    @keyframes fade { to { opacity: 1; } }
   </style>
 
+  <defs>
+    <clipPath id="lang-bar-clip">
+      <rect x="28" y="346" width="286" height="7" rx="3.5"/>
+    </clipPath>
+  </defs>
+
   <g class="card">
-    <rect class="win" x="8" y="8" width="804" height="474" rx="12" stroke-width="1.5"/>
-    <path class="bar" d="M8 20 a12 12 0 0 1 12 -12 h780 a12 12 0 0 1 12 12 v26 h-804 z"/>
-    <line class="barline" x1="8" y1="46" x2="812" y2="46" stroke-width="1"/>
-    <circle cx="30"  cy="27" r="6" fill="{{dot_red}}"/>
-    <circle cx="50"  cy="27" r="6" fill="{{dot_yellow}}"/>
-    <circle cx="70"  cy="27" r="6" fill="{{dot_green}}"/>
-    <text class="title" x="410" y="32" text-anchor="middle">SHoussam@github — zsh</text>
+    <!-- Outer Window Frame -->
+    <rect class="win" x="6" y="6" width="868" height="428" rx="10" stroke-width="1.2"/>
 
-    <g class="line l1"><text x="36" y="88"><tspan class="prompt">➜</tspan><tspan class="path">  ~  </tspan><tspan class="cmd">whoami</tspan></text></g>
-    <g class="line l2"><text x="36" y="118"><tspan class="accent">Houssam SALEK</tspan><tspan class="out"> · Backend / Software Engineer</tspan><tspan class="punct">  (</tspan><tspan class="num" id="commit_data">{{commits}}</tspan><tspan class="out"> commits · </tspan><tspan class="num" id="age_data">{{years}}</tspan><tspan class="punct">)</tspan></text></g>
-    <g class="line l3"><text x="36" y="146"><tspan class="sub">EMSI Tangier (4A IIR) · Prev. Intern @ Norsys Afrique · Stage PFA 2027</tspan></text></g>
+    <!-- Top Tiling-WM / Status Bar -->
+    <path class="topbar" d="M6 16 a10 10 0 0 1 10 -10 h848 a10 10 0 0 1 10 10 v26 h-868 z"/>
+    <line class="divider" x1="6" y1="42" x2="874" y2="42" stroke-width="1"/>
 
-    <g class="line l4"><text x="36" y="184"><tspan class="prompt">➜</tspan><tspan class="path">  ~  </tspan><tspan class="cmd">cat skills.json</tspan></text></g>
-    <g class="line l5"><text y="214"><tspan class="punct" x="36">{</tspan></text></g>
-    <g class="line l6"><text y="244"><tspan class="key" x="60">"backend"</tspan><tspan class="punct" x="176">:</tspan><tspan class="punct" x="196">[</tspan><tspan class="str">"Java 21","Spring Boot 3","FastAPI","Laravel"</tspan><tspan class="punct">],</tspan></text></g>
-    <g class="line l7"><text y="274"><tspan class="key" x="60">"security"</tspan><tspan class="punct" x="176">:</tspan><tspan class="punct" x="196">[</tspan><tspan class="str">"Keycloak","RBAC","JWT","2FA TOTP","Multi-Tenant"</tspan><tspan class="punct">],</tspan></text></g>
-    <g class="line l8"><text y="304"><tspan class="key" x="60">"frontend"</tspan><tspan class="punct" x="176">:</tspan><tspan class="punct" x="196">[</tspan><tspan class="str">"Angular 20","React 19","TypeScript","Tailwind"</tspan><tspan class="punct">],</tspan></text></g>
-    <g class="line l9"><text y="334"><tspan class="key" x="60">"databases"</tspan><tspan class="punct" x="176">:</tspan><tspan class="punct" x="196">[</tspan><tspan class="str">"PostgreSQL","MySQL","SQLite","SQLAlchemy"</tspan><tspan class="punct">],</tspan></text></g>
-    <g class="line l10"><text y="364"><tspan class="key" x="60">"devops"</tspan><tspan class="punct" x="176">:</tspan><tspan class="punct" x="196">[</tspan><tspan class="str">"Docker","GitLab CI/CD","GitHub Actions","Linux"</tspan><tspan class="punct">],</tspan></text></g>
-    <g class="line l11"><text y="394"><tspan class="key" x="60">"ai_tools"</tspan><tspan class="punct" x="176">:</tspan><tspan class="punct" x="196">[</tspan><tspan class="str">"Local LLMs","JSON Schema","MCP","Typer","uv"</tspan><tspan class="punct">]</tspan></text></g>
-    <g class="line l12"><text y="424"><tspan class="punct" x="36">}</tspan></text></g>
+    <!-- Workspace Badge & Host -->
+    <rect class="pill" x="20" y="14" width="38" height="20" rx="4" stroke-width="1"/>
+    <text class="ws" x="39" y="28" text-anchor="middle">01</text>
+    <text class="host" x="68" y="28">SHoussam@omarchy</text>
 
-    <g class="line l13"><text x="36" y="460"><tspan class="prompt">➜</tspan><tspan class="path">  ~  </tspan></text></g>
-    <rect class="caret" x="100" y="446" width="10" height="18" rx="1"/>
+    <!-- Center Session Title -->
+    <text class="title" x="440" y="28" text-anchor="middle">~/profile — zsh · split</text>
+
+    <!-- Live Sync Indicator -->
+    <circle class="pulse" cx="752" cy="24" r="3.5" fill="{{green}}"/>
+    <text class="live_txt" x="762" y="28">SYNC {{updated_date}}</text>
+
+    <!-- Vertical Split-Pane Divider -->
+    <line class="divider" x1="338" y1="42" x2="338" y2="434" stroke-width="1"/>
+
+    <!-- ================= LEFT PANE: IDENTITY & TELEMETRY ================= -->
+    <text class="name" x="28" y="78">HOUSSAM SALEK</text>
+    <text class="role" x="28" y="98">Backend &amp; Software Engineer</text>
+
+    <line class="divider" x1="28" y1="112" x2="314" y2="112" stroke-width="1" stroke-dasharray="2 3"/>
+
+    <!-- Fastfetch-style System Specs -->
+    <text x="28" y="135"><tspan class="k">EDU</tspan><tspan class="v" x="96">EMSI Tangier · 4A IIR</tspan></text>
+    <text x="28" y="156"><tspan class="k">PREV</tspan><tspan class="v" x="96">Intern @ Norsys Afrique</tspan></text>
+    <text x="28" y="177"><tspan class="k">LOC</tspan><tspan class="v" x="96">Tangier, Morocco</tspan></text>
+    <text x="28" y="198"><tspan class="k">GOAL</tspan><tspan class="v_accent" x="96">Stage PFA · Summer 2027</tspan></text>
+
+    <line class="divider" x1="28" y1="214" x2="314" y2="214" stroke-width="1" stroke-dasharray="2 3"/>
+
+    <!-- Live GitHub Telemetry Tiles -->
+    <text class="sec_hdr" x="28" y="233">GITHUB TELEMETRY</text>
+
+    <rect class="tile" x="28"  y="243" width="90" height="58" rx="6" stroke-width="1"/>
+    <text class="stat_num" x="73"  y="270" text-anchor="middle" id="commit_data">{{commits}}</text>
+    <text class="stat_lbl" x="73"  y="289" text-anchor="middle">COMMITS</text>
+
+    <rect class="tile" x="126" y="243" width="90" height="58" rx="6" stroke-width="1"/>
+    <text class="stat_num" x="171" y="270" text-anchor="middle" id="repo_data">{{repos}}</text>
+    <text class="stat_lbl" x="171" y="289" text-anchor="middle">REPOS</text>
+
+    <rect class="tile" x="224" y="243" width="90" height="58" rx="6" stroke-width="1"/>
+    <text class="stat_num" x="269" y="270" text-anchor="middle" id="age_data">{{years}}</text>
+    <text class="stat_lbl" x="269" y="289" text-anchor="middle">UPTIME</text>
+
+    <!-- Live Language Distribution Bar -->
+    <text class="sec_hdr" x="28" y="334">TOP LANGUAGES</text>
+    <rect class="bar_bg" x="28" y="346" width="286" height="7" rx="3.5"/>
+    <g clip-path="url(#lang-bar-clip)">
+      {{lang_bar_rects}}
+    </g>
+
+    <!-- Language Legend (2x2 Grid) -->
+    {{lang_legend}}
+
+    <!-- ================= RIGHT PANE: STACK & FOCUS ================= -->
+    <text x="362" y="76"><tspan class="prompt">➜</tspan><tspan class="path">  ~  </tspan><tspan class="cmd">cat stack.json</tspan></text>
+
+    <text y="106"><tspan class="s_punct" x="362">{</tspan></text>
+    <text y="134"><tspan class="s_key" x="376">"backend"</tspan><tspan class="s_punct" x="454">: [</tspan><tspan class="s_str">"Java 21", "Spring Boot 3", "FastAPI", "Laravel"</tspan><tspan class="s_punct">],</tspan></text>
+    <text y="162"><tspan class="s_key" x="376">"security"</tspan><tspan class="s_punct" x="454">: [</tspan><tspan class="s_str">"Keycloak", "RBAC", "JWT", "2FA TOTP", "Multi-Tenant"</tspan><tspan class="s_punct">],</tspan></text>
+    <text y="190"><tspan class="s_key" x="376">"frontend"</tspan><tspan class="s_punct" x="454">: [</tspan><tspan class="s_str">"Angular 20", "React 19", "TypeScript", "Tailwind"</tspan><tspan class="s_punct">],</tspan></text>
+    <text y="218"><tspan class="s_key" x="376">"data"</tspan><tspan class="s_punct" x="454">: [</tspan><tspan class="s_str">"PostgreSQL", "MySQL", "SQLite", "SQLAlchemy"</tspan><tspan class="s_punct">],</tspan></text>
+    <text y="246"><tspan class="s_key" x="376">"devops"</tspan><tspan class="s_punct" x="454">: [</tspan><tspan class="s_str">"Docker", "GitLab CI/CD", "GH Actions", "Linux"</tspan><tspan class="s_punct">],</tspan></text>
+    <text y="274"><tspan class="s_key" x="376">"ai_local"</tspan><tspan class="s_punct" x="454">: [</tspan><tspan class="s_str">"Local LLMs", "MCP", "JSON Schema", "Typer", "uv"</tspan><tspan class="s_punct">]</tspan></text>
+    <text y="302"><tspan class="s_punct" x="362">}</tspan></text>
+
+    <!-- Focus Callout Box -->
+    <rect class="focusbox" x="362" y="324" width="488" height="58" rx="6" stroke-width="1"/>
+    <text class="focus_k" x="378" y="346">▸ CURRENT FOCUS</text>
+    <text class="focus_v" x="378" y="366">Backend architecture · Wayland/Qt6 Linux tooling · Local AI &amp; MCP</text>
+
+    <!-- Bottom Interactive Prompt -->
+    <text x="362" y="412"><tspan class="prompt">➜</tspan><tspan class="path">  ~  </tspan><tspan class="cmd">open https://houssamsalek.me</tspan></text>
+    <rect class="caret" x="628" y="400" width="8" height="14" rx="1"/>
   </g>
 </svg>

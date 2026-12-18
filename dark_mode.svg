@@ -68,7 +68,7 @@
 
     <!-- Live Sync Indicator -->
     <circle class="pulse" cx="752" cy="24" r="3.5" fill="#9ece6a"/>
-    <text class="live_txt" x="762" y="28">SYNC 2026-12-17</text>
+    <text class="live_txt" x="762" y="28">SYNC 2026-12-18</text>
 
     <!-- Vertical Split-Pane Divider -->
     <line class="divider" x1="338" y1="42" x2="338" y2="434" stroke-width="1"/>

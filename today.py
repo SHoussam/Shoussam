@@ -25,6 +25,7 @@ EXCLUDED_LANGS = {
     "Batchfile",
     "Jupyter Notebook",
     "QML",
+    "javascript",
 }
 
 LANGUAGE_LIMIT = 4

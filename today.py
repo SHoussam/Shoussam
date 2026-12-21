@@ -141,31 +141,61 @@ def account_years(created):
 
 
 def build_lang_svg(top_langs, colors):
+    excluded = {"Jupyter Notebook", "QML"}
+
+    # Remove unwanted languages
+    top_langs = [
+        lang.copy()
+        for lang in top_langs
+        if lang["name"] not in excluded
+    ]
+
+    # Recalculate percentages so the remaining languages fill 100%
+    total_pct = sum(float(lang["pct"]) for lang in top_langs)
+
+    if total_pct > 0:
+        for lang in top_langs:
+            lang["pct"] = float(lang["pct"]) * 100 / total_pct
+
     bar_x = 28.0
     bar_w = 286.0
     rects = []
     cur_x = bar_x
+
+    # Language distribution bar
     for i, lang in enumerate(top_langs):
-        seg_w = round(bar_w * (lang["pct"] / 100.0), 2)
         if i == len(top_langs) - 1:
-            seg_w = round((bar_x + bar_w) - cur_x, 2)
+            seg_w = (bar_x + bar_w) - cur_x
+        else:
+            seg_w = bar_w * (lang["pct"] / 100.0)
+
         color = colors[i % len(colors)]
-        rects.append(f'<rect x="{cur_x:.2f}" y="346" width="{max(seg_w, 0):.2f}" height="7" fill="{color}"/>')
+
+        rects.append(
+            f'<rect x="{cur_x:.2f}" y="346" '
+            f'width="{max(seg_w, 0):.2f}" height="7" '
+            f'fill="{color}"/>'
+        )
+
         cur_x += seg_w
 
     # 2x2 legend grid
     positions = [(28, 376), (176, 376), (28, 398), (176, 398)]
     legend = []
+
     for i, lang in enumerate(top_langs[:4]):
         lx, ly = positions[i]
         color = colors[i % len(colors)]
+
         legend.append(
             f'<circle cx="{lx + 4}" cy="{ly - 4}" r="3.5" fill="{color}"/>'
             f'<text x="{lx + 14}" y="{ly}">'
             f'<tspan class="lang_lbl">{lang["name"]}</tspan>'
-            f'<tspan class="lang_pct"> {lang["pct"]}%</tspan>'
+            f'<tspan class="lang_pct"> {lang["pct"]:.1f}%</tspan>'
             f'</text>'
         )
+
+    # Keep the rest of your existing SVG construction here.
 
     return "\n      ".join(rects), "\n    ".join(legend)
 

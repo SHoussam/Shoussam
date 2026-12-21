@@ -68,7 +68,7 @@
 
     <!-- Live Sync Indicator -->
     <circle class="pulse" cx="752" cy="24" r="3.5" fill="#387068"/>
-    <text class="live_txt" x="762" y="28">SYNC 2026-12-20</text>
+    <text class="live_txt" x="762" y="28">SYNC 2026-12-21</text>
 
     <!-- Vertical Split-Pane Divider -->
     <line class="divider" x1="338" y1="42" x2="338" y2="434" stroke-width="1"/>
@@ -91,7 +91,7 @@
     <text class="sec_hdr" x="28" y="233">GITHUB TELEMETRY</text>
 
     <rect class="tile" x="28"  y="243" width="90" height="58" rx="6" stroke-width="1"/>
-    <text class="stat_num" x="73"  y="270" text-anchor="middle" id="commit_data">837</text>
+    <text class="stat_num" x="73"  y="270" text-anchor="middle" id="commit_data">839</text>
     <text class="stat_lbl" x="73"  y="289" text-anchor="middle">COMMITS</text>
 
     <rect class="tile" x="126" y="243" width="90" height="58" rx="6" stroke-width="1"/>
@@ -106,17 +106,13 @@
     <text class="sec_hdr" x="28" y="334">TOP LANGUAGES</text>
     <rect class="bar_bg" x="28" y="346" width="286" height="7" rx="3.5"/>
     <g clip-path="url(#lang-bar-clip)">
-      <rect x="28.00" y="346" width="148.72" height="7" fill="#2e7de9"/>
-      <rect x="176.72" y="346" width="57.20" height="7" fill="#387068"/>
-      <rect x="233.92" y="346" width="57.20" height="7" fill="#7847bd"/>
-      <rect x="291.12" y="346" width="22.88" height="7" fill="#b15c00"/>
+      <rect x="28.00" y="346" width="201.88" height="7" fill="#2e7de9"/>
+      <rect x="229.88" y="346" width="84.12" height="7" fill="#387068"/>
     </g>
 
     <!-- Language Legend (2x2 Grid) -->
-    <circle cx="32" cy="372" r="3.5" fill="#2e7de9"/><text x="42" y="376"><tspan class="lang_lbl">Jupyter Notebook</tspan><tspan class="lang_pct"> 52%</tspan></text>
-    <circle cx="180" cy="372" r="3.5" fill="#387068"/><text x="190" y="376"><tspan class="lang_lbl">QML</tspan><tspan class="lang_pct"> 20%</tspan></text>
-    <circle cx="32" cy="394" r="3.5" fill="#7847bd"/><text x="42" y="398"><tspan class="lang_lbl">Python</tspan><tspan class="lang_pct"> 20%</tspan></text>
-    <circle cx="180" cy="394" r="3.5" fill="#b15c00"/><text x="190" y="398"><tspan class="lang_lbl">JavaScript</tspan><tspan class="lang_pct"> 8%</tspan></text>
+    <circle cx="32" cy="372" r="3.5" fill="#2e7de9"/><text x="42" y="376"><tspan class="lang_lbl">Python</tspan><tspan class="lang_pct"> 70.6%</tspan></text>
+    <circle cx="180" cy="372" r="3.5" fill="#387068"/><text x="190" y="376"><tspan class="lang_lbl">JavaScript</tspan><tspan class="lang_pct"> 29.4%</tspan></text>
 
     <!-- ================= RIGHT PANE: STACK & FOCUS ================= -->
     <text x="362" y="76"><tspan class="prompt">➜</tspan><tspan class="path">  ~  </tspan><tspan class="cmd">cat stack.json</tspan></text>
